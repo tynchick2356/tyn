@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Data Science на пальцях — інтерактивна інфографіка про аналіз реального датасету Iris за допомогою ШІ.">
+<title>Data Science на пальцях</title>
+<style>
+:root{--bg:#080d1b;--panel:#121c32;--panel2:#182541;--text:#f8fafc;--muted:#a8b5cc;--purple:#a78bfa;--blue:#60a5fa;--mint:#6ee7b7;--line:#293752}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#20234b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--purple)}.nav a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:18px}.nav a:hover{color:white}
+.hero{padding:78px 0 55px;display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}.eyebrow{color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(2.7rem,6vw,5.2rem);line-height:1.02;margin:15px 0}.hero h1 span{color:var(--purple)}.lead{color:var(--muted);font-size:1.12rem;max-width:620px}.pill{display:inline-block;background:#1c2945;border:1px solid #344365;color:#c4b5fd;padding:7px 12px;border-radius:99px;font-size:.8rem;margin:6px 5px 0 0}.hero-art{min-height:300px;border-radius:28px;background:linear-gradient(145deg,#29265a,#101b35 60%,#0c1428);border:1px solid #3b426b;display:grid;place-items:center;position:relative;overflow:hidden}.orbit{width:220px;height:220px;border:1px solid #8b7be866;border-radius:50%;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #60a5fa66;border-radius:50%;inset:25px}.orbit:after{inset:55px;border-color:#6ee7b766}.core{font-size:4.5rem;filter:drop-shadow(0 0 24px #a78bfa)}.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--mint);box-shadow:0 0 20px var(--mint)}.dot.one{top:18px;left:50px}.dot.two{right:20px;bottom:55px;background:var(--purple)}.dot.three{left:15px;bottom:75px;background:var(--blue)}
+section{padding:45px 0}.section-tag{color:var(--purple);font-weight:800;font-size:.78rem;letter-spacing:.16em}h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:8px 0 12px}.sub{color:var(--muted);max-width:760px;margin-top:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px}.icon{font-size:1.8rem}.card h3{margin:8px 0 4px}.card p{margin:0;color:var(--muted);font-size:.93rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.stat{background:#111c33;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}.stat strong{display:block;color:var(--purple);font-size:2.7rem;line-height:1.2}.stat span{font-size:.78rem;letter-spacing:.1em;color:var(--muted)}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;margin:18px 0}.chart-title{font-weight:750;margin-bottom:5px}.chart-note{font-size:.85rem;color:var(--muted)}.bar-row{display:grid;grid-template-columns:110px 1fr 65px;gap:12px;align-items:center;margin:19px 0}.track{height:17px;border-radius:20px;background:#26344f;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7c6ee6,#60a5fa);width:var(--w);animation:grow 1.1s ease-out}.bar-row:nth-child(4) .fill{background:linear-gradient(90deg,#34d399,#60a5fa)}@keyframes grow{from{width:0}to{width:var(--w)}}.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.donut-wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap}.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--purple) 0 33.333%,var(--blue) 33.333% 66.666%,var(--mint) 66.666% 100%);position:relative}.donut:after{content:"150\\A зразків";white-space:pre;position:absolute;inset:25px;background:var(--panel);border-radius:50%;display:grid;place-content:center;text-align:center;font-weight:800;font-size:1.1rem}.legend{display:grid;gap:10px;color:var(--muted)}.key{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:9px}.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}.process .card{position:relative}.process .card:before{counter-increment:step;content:"0" counter(step);color:var(--purple);font-weight:900;font-size:.8rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.quote{background:linear-gradient(135deg,#22204b,#14243c);border:1px solid #4b477d;border-radius:22px;padding:26px}.quote p{color:#dbeafe}.checklist{list-style:none;padding:0;margin:15px 0}.checklist li{padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted)}.checklist li:before{content:"✓";color:var(--mint);font-weight:900;margin-right:12px}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}.quiz button{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 16px;border-radius:12px;border:1px solid #354563;background:#172541;color:white;cursor:pointer;font-size:1rem}.quiz button:hover{border-color:var(--purple);background:#222b4d}.feedback{min-height:28px;color:var(--mint);font-weight:700;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:.88rem}.source{color:#c4b5fd;text-decoration:none}.source:hover{text-decoration:underline}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:240px}.grid,.process{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.nav nav{display:none}.bar-row{grid-template-columns:85px 1fr 55px;gap:8px}.stats{gap:8px}.stat{padding:15px 8px}.stat strong{font-size:2rem}}
+@media(max-width:430px){.grid,.process{grid-template-columns:1fr 1fr}.card{padding:16px}.donut-wrap{justify-content:center}.bar-row{font-size:.85rem}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><div class="brand">DATA<span>LAB</span></div><nav><a href="#about">Про Data Science</a><a href="#data">Датасет</a><a href="#charts">Інфографіка</a><a href="#check">Перевірка</a></nav></header>
+<main>
+<div class="wrap hero">
+ <div><div class="eyebrow">НАВЧАЛЬНИЙ ПРОЄКТ · 2026</div><h1>DATA SCIENCE<br><span>НА ПАЛЬЦЯХ</span></h1><p class="lead">Як перетворити звичайні цифри на зрозумілі відкриття? Досліджуємо реальний набір даних, залучаємо ШІ-аналітика та перевіряємо його висновки.</p><span class="pill">Реальний датасет</span><span class="pill">ШІ-аналітик</span><span class="pill">Інфографіка</span></div>
+ <div class="hero-art" aria-label="Абстрактна ілюстрація аналізу даних"><div class="orbit"><div class="core">✿</div><i class="dot one"></i><i class="dot two"></i><i class="dot three"></i></div></div>
+</div>
+<section class="wrap" id="about"><div class="section-tag">01 / ПРОСТОЮ МОВОЮ</div><h2>Що таке Data Science?</h2><p class="sub">Data Science — це наука про дані. Вона поєднує статистику, програмування та знання предметної області, щоб знаходити закономірності й допомагати ухвалювати рішення.</p>
+<div class="grid">
+ <article class="card"><div class="icon">🗃️</div><h3>Збір даних</h3><p>Отримуємо факти, вимірювання та спостереження.</p></article>
+ <article class="card"><div class="icon">🔎</div><h3>Аналіз</h3><p>Порівнюємо значення та шукаємо закономірності.</p></article>
+ <article class="card"><div class="icon">📊</div><h3>Візуалізація</h3><p>Перетворюємо числа на графіки й діаграми.</p></article>
+ <article class="card"><div class="icon">💡</div><h3>Висновки</h3><p>Пояснюємо, що означають результати.</p></article>
+</div></section>
+<section class="wrap" id="data"><div class="section-tag">02 / НАШ ОБ’ЄКТ ДОСЛІДЖЕННЯ</div><h2>Знайомство з Iris Dataset</h2><p class="sub">Iris — відомий набір даних про три види ірисів. Для кожної квітки записано чотири вимірювання чашолистка й пелюстки.</p>
+<div class="stats"><div class="stat"><strong>150</strong><span>ЗРАЗКІВ</span></div><div class="stat"><strong>3</strong><span>ВИДИ КВІТІВ</span></div><div class="stat"><strong>4</strong><span>ВИМІРЮВАННЯ</span></div></div>
+<div class="grid">
+ <article class="card"><div class="icon">🌸</div><h3>Setosa</h3><p>Один із трьох видів у наборі.</p></article>
+ <article class="card"><div class="icon">🌺</div><h3>Versicolor</h3><p>Другий вид ірису.</p></article>
+ <article class="card"><div class="icon">🌷</div><h3>Virginica</h3><p>Третій вид ірису.</p></article>
+ <article class="card"><div class="icon">📏</div><h3>Ознаки</h3><p>Довжина й ширина чашолистка та пелюстки.</p></article>
+</div></section>
+<section class="wrap" id="charts"><div class="section-tag">03 / ГОЛОВНА ІНФОГРАФІКА</div><h2>Що розповідають цифри?</h2><p class="sub">Порівняймо середню довжину пелюстки в кожного виду. Значення розраховані за 50 зразками кожного виду.</p>
+<div class="chartbox"><div class="chart-title">Середня довжина пелюстки</div><div class="chart-note">Сантиметри · чим довша смуга, тим більше середнє значення</div>
+ <div class="bar-row"><span>Setosa</span><div class="track"><div class="fill" style="--w:24.4%"></div></div><span class="value">1,46 см</span></div>
+ <div class="bar-row"><span>Versicolor</span><div class="track"><div class="fill" style="--w:71%"></div></div><span class="value">4,26 см</span></div>
+ <div class="bar-row"><span>Virginica</span><div class="track"><div class="fill" style="--w:92.5%"></div></div><span class="value">5,55 см</span></div>
+</div>
+<div class="chartbox"><div class="chart-title">Як розподілені 150 зразків?</div><div class="chart-note">У наборі однакова кількість зразків кожного виду.</div><div class="donut-wrap"><div class="donut" role="img" aria-label="Три рівні частини по 50 зразків"></div><div class="legend"><div><i class="key" style="background:var(--purple)"></i>Setosa — 50 (33,3%)</div><div><i class="key" style="background:var(--blue)"></i>Versicolor — 50 (33,3%)</div><div><i class="key" style="background:var(--mint)"></i>Virginica — 50 (33,3%)</div></div></div></div>
+</section>
+<section class="wrap"><div class="section-tag">04 / РОЛЬ ШТУЧНОГО ІНТЕЛЕКТУ</div><h2>Як працював ШІ-аналітик?</h2><p class="sub">ШІ допомагає швидше опрацьовувати таблиці, рахувати показники, створювати графіки й формулювати гіпотези.</p><div class="process">
+ <article class="card"><div class="icon">📥</div><h3>Отримує дані</h3><p>Завантажує таблицю з вимірюваннями.</p></article>
+ <article class="card"><div class="icon">🧮</div><h3>Обчислює</h3><p>Знаходить середні значення та порівнює види.</p></article>
+ <article class="card"><div class="icon">📈</div><h3>Візуалізує</h3><p>Показує результати у формі інфографіки.</p></article>
+ <article class="card"><div class="icon">📝</div><h3>Пояснює</h3><p>Пропонує висновки для перевірки.</p></article>
+</div></section>
+<section class="wrap" id="check"><div class="section-tag">05 / ЛЮДСЬКА ПЕРЕВІРКА</div><h2>Чи можна довіряти ШІ?</h2><p class="sub">ШІ може помилятися або неправильно пояснювати результати. Тому учні перевіряють кожен важливий висновок.</p>
+<div class="split"><div class="quote"><div class="eyebrow">ВИСНОВОК ШІ</div><h3>Virginica має найдовші пелюстки в середньому.</h3><p>За середніми значеннями: Setosa — 1,46 см; Versicolor — 4,26 см; Virginica — 5,55 см.</p></div><div class="card"><h3>Чекліст учнів</h3><ul class="checklist"><li>Перевірили джерело датасету.</li><li>Порівняли графік із числовими даними.</li><li>Перевірили математичні розрахунки.</li><li>Оцінили, чи не перебільшує висновок значення даних.</li></ul></div></div>
+<div class="chartbox"><div class="section-tag">06 / ПЕРЕВІР СЕБЕ</div><h3>Який вид має найбільшу середню довжину пелюстки?</h3><div class="quiz"><button onclick="checkAnswer('Setosa')">Iris Setosa</button><button onclick="checkAnswer('Versicolor')">Iris Versicolor</button><button onclick="checkAnswer('Virginica')">Iris Virginica</button><div class="feedback" id="feedback" aria-live="polite"></div></div></div>
+</section>
+<section class="wrap"><div class="quote"><div class="section-tag">07 / ПІДСУМОК</div><h2>Дані стають знаннями, коли їх перевіряють.</h2><p>Data Science допомагає знаходити закономірності. ШІ пришвидшує аналіз і створення візуалізацій, але критичне мислення людини залишається необхідним.</p><h3 style="color:var(--mint);text-align:center">ДАНІ + ШІ + ЛЮДИНА = ОБҐРУНТОВАНІ ВИСНОВКИ</h3></div></section>
+</main>
+<footer><div class="wrap"><strong>DATA SCIENCE НА ПАЛЬЦЯХ</strong><p>Навчальний інфографічний проєкт.</p><p>Джерело: <a class="source" href="https://archive.ics.uci.edu/dataset/53/iris" target="_blank" rel="noopener">UCI Machine Learning Repository — Iris Dataset</a>.</p><p>Примітка: графіки показують середні значення класичного набору Iris; вони не є результатом медичного чи іншого професійного прогнозу.</p></div></footer>
+<script>
+function checkAnswer(answer){
+ const box=document.getElementById('feedback');
+ if(answer==='Virginica'){box.textContent='✓ Правильно! Середня довжина пелюстки Virginica — приблизно 5,55 см.';box.style.color='#6ee7b7';}
+ else{box.textContent='Спробуй ще раз. Порівняй довжину трьох смуг на інфографіці.';box.style.color='#fbbf24';}
+}
+</script>
+</body></html>
